@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+---
+
+<BaseLayout
+  title="About | FrontierOps"
+  description="About FrontierOps and its focus on human-AI operational engineering."
+>
+  <PageIntro
+    eyebrow="About"
+    title="A small practice for AI workflow design"
+    description="FrontierOps helps teams turn AI capability into dependable day-to-day operations."
+  />
+
+  <section class="container card article-content">
+    <p>
+      Most AI failures are workflow failures, not model failures. We focus on the operational seam where
+      outputs become decisions and actions.
+    </p>
+    <p>
+      Engagements are intentionally narrow and practical: map one critical workflow, define controls,
+      and make ownership explicit.
+    </p>
+    <h2>Who this is for</h2>
+    <ul>
+      <li>Engineering and product leaders shipping AI features</li>
+      <li>Operations teams responsible for production reliability</li>
+      <li>Organizations needing stronger governance around AI decisions</li>
+    </ul>
+  </section>
+</BaseLayout>

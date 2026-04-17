@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+---
+
+<BaseLayout
+  title="Contact | FrontierOps"
+  description="Contact FrontierOps for consulting on human-AI operational design."
+>
+  <PageIntro
+    eyebrow="Contact"
+    title="Tell us what workflow you need to fix"
+    description="Share your current setup, constraints, and timeline. We will reply with a practical next step."
+  />
+
+  <section class="container contact-grid">
+    <article class="card">
+      <h2>Reach out</h2>
+      <p>Email: <a href="mailto:hello@frontierops.dev">hello@frontierops.dev</a></p>
+      <p>Location: Remote, global engagements</p>
+      <p>Typical response time: 1-2 business days</p>
+      <div class="button-row">
+        <a class="button primary" href="mailto:hello@frontierops.dev?subject=FrontierOps%20Consulting%20Inquiry">Start via email</a>
+      </div>
+    </article>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 720px);
+    gap: 1rem;
+  }
+
+  .card p + p {
+    margin-top: 0.4rem;
+  }
+</style>

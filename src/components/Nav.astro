@@ -1,0 +1,39 @@
+---
+const { pathname = '/' } = Astro.props;
+
+const primaryNav = [
+  { href: '/', label: 'Home' },
+  { href: '/framework', label: 'Framework' },
+  { href: '/services', label: 'Services' },
+  { href: '/articles', label: 'Resources' },
+  { href: '/about', label: 'About' }
+];
+
+const isActive = (href) => {
+  if (href === '/') {
+    return pathname === '/';
+  }
+
+  return pathname.startsWith(href);
+};
+---
+
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="brand" href="/">Frontier<span>Ops</span></a>
+    <nav aria-label="Primary">
+      <ul class="nav-list">
+        {primaryNav.map((item) => (
+          <li>
+            <a class="nav-link" href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
+              {item.label}
+            </a>
+          </li>
+        ))}
+        <li>
+          <a class="button nav-action" href="/contact">Start Project</a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>

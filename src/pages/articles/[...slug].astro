@@ -1,0 +1,89 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('articles');
+  const toSlug = (id: string) => id.replace(/\.mdx?$/, '');
+
+  return entries.map((entry) => ({
+    params: { slug: toSlug(entry.id) },
+    props: { entry }
+  }));
+}
+
+const toTopicSlug = (value: string) =>
+  value
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<BaseLayout title={`${entry.data.title} | FrontierOps`} description={entry.data.description}>
+  <section class="container article-content">
+    <span class="pill">Article</span>
+    <div class="article-hero" aria-hidden="true"></div>
+    <h1>{entry.data.title}</h1>
+    <p class="meta">
+      {entry.data.publishedAt.toLocaleDateString('en-US', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+      })}
+      · {entry.data.author}
+    </p>
+    <div class="topic-row" aria-label="Article topics">
+      {entry.data.tags.map((tag: string) => (
+        <a class="topic-pill" href={`/articles/topics/${toTopicSlug(tag)}/`}>{tag}</a>
+      ))}
+    </div>
+    <Content />
+    <div class="button-row">
+      <a class="button ghost" href="/articles">Back to Articles</a>
+      <a class="button primary" href="/contact">Discuss your workflow</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .article-hero {
+    height: clamp(190px, 32vw, 320px);
+    border-radius: 16px;
+    border: 1px solid #0000001f;
+    background:
+      radial-gradient(circle at 20% 20%, #ffffff8a 0, transparent 45%),
+      radial-gradient(circle at 80% 90%, #ffffff88 0, transparent 42%),
+      linear-gradient(140deg, #f5eee8 0%, #fafcff 45%, #e6f1ef 100%);
+    margin-bottom: 1.1rem;
+  }
+
+  .meta {
+    margin-top: 0.65rem;
+    margin-bottom: 0.75rem;
+    font-size: 0.9rem;
+    color: #5d4f44;
+  }
+
+  .topic-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .topic-pill {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    border: 1px solid #1d3d2f2e;
+    background: #f2f6f1;
+    color: #365045;
+    padding: 0.2rem 0.55rem;
+    font-size: 0.74rem;
+    text-decoration: none;
+  }
+</style>

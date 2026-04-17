@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+---
+
+<BaseLayout
+  title="Services | FrontierOps"
+  description="Consulting services for operationalizing AI workflows with verification, oversight, and escalation design."
+>
+  <PageIntro
+    eyebrow="Consulting"
+    title="Focused services for AI in production"
+    description="Short engagements that improve one high-value workflow at a time."
+  />
+
+  <section class="container card-grid">
+    <article class="card">
+      <h3>Operational Assessment</h3>
+      <p>Review an existing workflow and identify the biggest reliability and ownership gaps.</p>
+      <p><strong>Output:</strong> A short, prioritized action plan.</p>
+    </article>
+    <article class="card">
+      <h3>Workflow Architecture Sprint</h3>
+      <p>Design handoffs, review checkpoints, and decision roles for one critical path.</p>
+      <p><strong>Output:</strong> An executable workflow blueprint.</p>
+    </article>
+    <article class="card">
+      <h3>Verification and Escalation Design</h3>
+      <p>Define quality thresholds and what happens when output confidence drops.</p>
+      <p><strong>Output:</strong> A verification checklist and escalation runbook.</p>
+    </article>
+    <article class="card">
+      <h3>Leadership Enablement</h3>
+      <p>Align product, engineering, and operations on accountability for AI-supported decisions.</p>
+      <p><strong>Output:</strong> A lightweight governance model.</p>
+    </article>
+  </section>
+
+  <section class="container section card">
+    <h2>Engagement Model</h2>
+    <p>Most work runs in 2-6 week blocks with clear weekly deliverables and decision checkpoints.</p>
+    <div class="button-row">
+      <a class="button primary" href="/contact">Request scope call</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  strong {
+    color: var(--text);
+  }
+
+  .card p + p {
+    margin-top: 0.5rem;
+    font-size: 0.92rem;
+  }
+</style>

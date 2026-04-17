@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+---
+
+<BaseLayout
+  title="Manifesto | FrontierOps"
+  description="The FrontierOps manifesto for building AI-enabled operations that are accountable, verifiable, and resilient."
+>
+  <PageIntro
+    eyebrow="Manifesto"
+    title="Five principles"
+    description="A concise view of how AI should be integrated into real operational systems."
+  />
+
+  <section class="container card manifesto">
+    <p>1. Workflow design matters more than model novelty.</p>
+    <p>2. High-impact outputs require explicit review points.</p>
+    <p>3. Uncertainty needs clear escalation, not ad-hoc judgment.</p>
+    <p>4. Accountability must be assigned at every handoff.</p>
+    <p>5. Reliability improves through measured iteration.</p>
+  </section>
+</BaseLayout>
+
+<style>
+  .manifesto {
+    display: grid;
+    gap: 0.75rem;
+    max-width: 800px;
+    background: linear-gradient(145deg, #fffdf8 0%, #fdf4e8 100%);
+  }
+
+  .manifesto p {
+    color: var(--text);
+    font-size: 1.02rem;
+    line-height: 1.5;
+  }
+</style>

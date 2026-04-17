@@ -1,0 +1,120 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const toArticleSlug = (id: string) => id.replace(/\.mdx?$/, '');
+
+export async function getStaticPaths() {
+  const entries = await getCollection('articles');
+  const topicMap = new Map<string, string>();
+  const toTopicSlug = (value: string) =>
+    value
+      .toLowerCase()
+      .trim()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '');
+
+  for (const entry of entries) {
+    for (const tag of entry.data.tags) {
+      const slug = toTopicSlug(tag);
+
+      if (!topicMap.has(slug)) {
+        topicMap.set(slug, tag);
+      }
+    }
+  }
+
+  return Array.from(topicMap.entries()).map(([topic, displayTopic]) => ({
+    params: { topic },
+    props: { topic, displayTopic }
+  }));
+}
+
+const { topic, displayTopic } = Astro.props;
+const toTopicSlug = (value: string) =>
+  value
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+
+const articles = (await getCollection('articles'))
+  .filter((entry) => entry.data.tags.some((tag: string) => toTopicSlug(tag) === topic))
+  .sort((a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime());
+---
+
+<BaseLayout
+  title={`${displayTopic} | FrontierOps Resources`}
+  description={`Articles tagged ${displayTopic} for reliable human-AI operational design.`}
+>
+  <section class="container journal-head">
+    <p class="kicker">Topic</p>
+    <h1>{displayTopic}</h1>
+    <p>{articles.length} article{articles.length === 1 ? '' : 's'} in this operational theme.</p>
+    <div class="button-row">
+      <a class="button ghost" href="/articles">Back to Resources</a>
+    </div>
+  </section>
+
+  <section class="container section topic-grid">
+    {articles.map((article) => (
+      <article class="card story">
+        <p class="meta">{article.data.publishedAt.toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' })}</p>
+        <h2>{article.data.title}</h2>
+        <p>{article.data.description}</p>
+        <a class="text-link" href={`/articles/${toArticleSlug(article.id)}/`}>Read article</a>
+      </article>
+    ))}
+  </section>
+</BaseLayout>
+
+<style>
+  .journal-head {
+    max-width: 760px;
+  }
+
+  .kicker {
+    margin: 0;
+    font-size: 0.73rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #5a6d60;
+  }
+
+  .journal-head p {
+    margin-top: 0.85rem;
+  }
+
+  .topic-grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .story h2 {
+    margin-top: 0.35rem;
+    font-size: clamp(1.3rem, 2.2vw, 1.9rem);
+  }
+
+  .meta {
+    margin: 0;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: #607367;
+  }
+
+  .text-link {
+    width: fit-content;
+    margin-top: 0.7rem;
+    color: var(--brand-deep);
+    text-decoration: none;
+    border-bottom: 1px solid #1f5d412b;
+  }
+
+  @media (max-width: 980px) {
+    .topic-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

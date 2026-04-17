@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+---
+
+<BaseLayout
+  title="Framework | FrontierOps"
+  description="Understand the FrontierOps discipline: designing the boundary between human judgment and AI systems."
+>
+  <PageIntro
+    eyebrow="Framework"
+    title="A simple framework for human-AI operations"
+    description="Design the workflow first, then tune model behavior inside that workflow."
+  />
+
+  <section class="container card-grid">
+    <article class="card">
+      <h3>1. Define the workflow</h3>
+      <p>
+        Map where AI is used, where humans review, and where decisions become actions.
+      </p>
+    </article>
+    <article class="card">
+      <h3>2. Add controls</h3>
+      <p>
+        Add verification checks and clear thresholds for when output is accepted or escalated.
+      </p>
+    </article>
+    <article class="card">
+      <h3>3. Assign ownership</h3>
+      <p>
+        Make accountability explicit for each handoff, especially in high-impact outcomes.
+      </p>
+    </article>
+  </section>
+
+  <section class="container section card">
+    <h2>Implementation notes</h2>
+    <ul>
+      <li>Start with one workflow that matters to the business.</li>
+      <li>Keep controls lightweight but measurable.</li>
+      <li>Review failures monthly and update escalation rules.</li>
+    </ul>
+  </section>
+</BaseLayout>
+
+<style>
+  ul {
+    margin-top: 0.9rem;
+    padding-left: 1.2rem;
+    color: var(--text-muted);
+  }
+
+  li + li {
+    margin-top: 0.5rem;
+  }
+</style>

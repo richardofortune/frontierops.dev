@@ -1,0 +1,118 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const articles = (await getCollection('articles')).sort(
+  (a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime()
+);
+
+const toSlug = (id: string) => id.replace(/\.mdx?$/, '');
+const recent = articles.slice(0, 3);
+---
+
+<BaseLayout
+  title="FrontierOps | Human-AI Operational Design"
+  description="FrontierOps helps teams build reliable human-AI workflows with clear controls and accountability."
+>
+  <section class="container hero-banner" aria-label="FrontierOps banner image"></section>
+
+  <section class="container home-hero">
+    <p class="kicker">FrontierOps</p>
+    <h1>Reliable human-AI operations, without the fluff.</h1>
+    <p>
+      We help teams design practical workflows for AI in production: clear ownership,
+      verification checkpoints, and escalation paths when confidence is low.
+    </p>
+    <div class="button-row">
+      <a class="button primary" href="/services">View services</a>
+      <a class="button ghost" href="/contact">Start a conversation</a>
+    </div>
+  </section>
+
+  <section class="container section card-grid">
+    <article class="card">
+      <h3>Map the workflow</h3>
+      <p>Define each handoff between model output, human review, and final action.</p>
+    </article>
+    <article class="card">
+      <h3>Install controls</h3>
+      <p>Add measurable checks before high-impact decisions move forward.</p>
+    </article>
+    <article class="card">
+      <h3>Assign ownership</h3>
+      <p>Make responsibility explicit for review, escalation, and outcomes.</p>
+    </article>
+  </section>
+
+  <section class="container section latest">
+    <div class="latest-head">
+      <h2>Latest articles</h2>
+      <a href="/articles">See all</a>
+    </div>
+    <div class="card-grid">
+      {recent.map((article) => (
+        <article class="card">
+          <h3>{article.data.title}</h3>
+          <p>{article.data.description}</p>
+          <a href={`/articles/${toSlug(article.id)}/`}>Read article</a>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero-banner {
+    min-height: 420px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background:
+      linear-gradient(180deg, #0a130f3d 0%, #0a130f80 85%),
+      url('https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=1600&q=80') center/cover;
+  }
+
+  .home-hero {
+    margin-top: 1.2rem;
+    max-width: 760px;
+  }
+
+  .kicker {
+    margin: 0;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #4f5f54;
+  }
+
+  .home-hero p {
+    margin-top: 1rem;
+    font-size: 1.03rem;
+  }
+
+  .latest-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.8rem;
+    margin-bottom: 1rem;
+  }
+
+  .latest-head a,
+  .card a {
+    color: var(--brand-deep);
+    text-decoration: none;
+    border-bottom: 1px solid #1f5d412b;
+    width: fit-content;
+  }
+
+  .card a {
+    margin-top: 0.7rem;
+    display: inline-flex;
+  }
+
+  @media (max-width: 760px) {
+    .hero-banner {
+      min-height: 300px;
+    }
+  }
+</style>

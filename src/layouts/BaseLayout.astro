@@ -1,0 +1,49 @@
+---
+import Nav from '../components/Nav.astro';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = 'FrontierOps: Operational design for reliable human-AI workflows.' } = Astro.props;
+const pathname = Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <title>{title}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <Nav pathname={pathname} />
+    <main>
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="container">
+        <p class="footer-kicker">FrontierOps</p>
+        <p class="footer-links">
+          <a href="/framework">Framework</a>
+          <span aria-hidden="true">·</span>
+          <a href="/services">Services</a>
+          <span aria-hidden="true">·</span>
+          <a href="/articles">Articles</a>
+          <span aria-hidden="true">·</span>
+          <a href="/contact">Contact</a>
+        </p>
+        <p class="footer-note">© FRONTIEROPS 2026, All rights reserved.</p>
+      </div>
+    </footer>
+  </body>
+</html>
