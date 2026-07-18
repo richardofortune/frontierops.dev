@@ -5,46 +5,86 @@ import PageIntro from '../components/PageIntro.astro';
 
 <BaseLayout
   title="Framework | FrontierOps"
-  description="Understand the FrontierOps discipline: designing the boundary between human judgment and AI systems."
+  description="How FrontierOps maps workflows, sets controls, assigns owners, and learns from failures."
 >
   <PageIntro
     eyebrow="Framework"
-    title="A simple framework for human-AI operations"
-    description="Design the workflow first, then tune model behavior inside that workflow."
+    title="How the workflow gets designed"
+    description="The method is not model-first. Start with the handoff between output, review, and action, then build the controls that keep that handoff reliable."
   />
 
-  <section class="container card-grid">
+  <section class="container section framework-grid">
     <article class="card">
-      <h3>1. Define the workflow</h3>
+      <h2>1. Map the real handoff</h2>
       <p>
-        Map where AI is used, where humans review, and where decisions become actions.
+        Start with one workflow that already matters to the business. Identify what the model receives,
+        what it returns, who touches the output next, and what action the output can trigger if nobody slows
+        it down.
+      </p>
+      <p>
+        The useful question is not "where are we using AI?" It is "where does AI output start influencing a
+        real decision?"
       </p>
     </article>
+
     <article class="card">
-      <h3>2. Add controls</h3>
+      <h2>2. Set thresholds, not slogans</h2>
       <p>
-        Add verification checks and clear thresholds for when output is accepted or escalated.
+        Controls should be tied to consequence level. Define what can flow through automatically, what needs
+        bounded human review, and what must stop for escalation when confidence is low or the topic is
+        inherently high-risk.
+      </p>
+      <p>
+        A workflow becomes safer when review criteria are explicit enough that two operators would make the
+        same call under pressure.
       </p>
     </article>
+
     <article class="card">
-      <h3>3. Assign ownership</h3>
+      <h2>3. Name the owner at each gate</h2>
       <p>
-        Make accountability explicit for each handoff, especially in high-impact outcomes.
+        Every meaningful handoff needs a responsible human role. Someone owns accepting standard output,
+        someone owns reclassification when the AI is uncertain, and someone owns the final call when the
+        workflow reaches a legal, financial, or operational threshold.
+      </p>
+      <p>
+        If responsibility is shared vaguely across teams, it is not shared. It is missing.
       </p>
     </article>
   </section>
 
   <section class="container section card">
-    <h2>Implementation notes</h2>
+    <h2>Operational checks that matter</h2>
     <ul>
-      <li>Start with one workflow that matters to the business.</li>
-      <li>Keep controls lightweight but measurable.</li>
-      <li>Review failures monthly and update escalation rules.</li>
+      <li>Input contract: required fields, prohibited fields, and what happens when context is missing.</li>
+      <li>Output contract: fields, definitions, and what downstream teams are allowed to rely on.</li>
+      <li>Verification gate: the minimum review needed before action can proceed.</li>
+      <li>Escalation trigger: specific conditions that route work to a higher-authority owner.</li>
+      <li>Audit trail: enough history to reconstruct what the AI proposed and why the team acted.</li>
     </ul>
+  </section>
+
+  <section class="container section card">
+    <h2>Review failures on purpose</h2>
+    <p>
+      Once a workflow is live, review the misses in batches. Look for repeated misclassification, weak
+      thresholds, noisy guidance, and missing context upstream. Fix the handoff before you reach for more model
+      tuning.
+    </p>
+    <p>
+      That is the basic FrontierOps loop: map the workflow, install the controls, assign the owner, and use
+      failure review to tighten the design over time.
+    </p>
   </section>
 </BaseLayout>
 
 <style>
+  .framework-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
   ul {
     margin-top: 0.9rem;
     padding-left: 1.2rem;
@@ -53,5 +93,15 @@ import PageIntro from '../components/PageIntro.astro';
 
   li + li {
     margin-top: 0.5rem;
+  }
+
+  .card p + p {
+    margin-top: 0.7rem;
+  }
+
+  @media (max-width: 900px) {
+    .framework-grid {
+      grid-template-columns: 1fr;
+    }
   }
 </style>
