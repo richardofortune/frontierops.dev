@@ -39,6 +39,10 @@ import PageIntro from '../components/PageIntro.astro';
   <section class="container section card">
     <h2>Engagement Model</h2>
     <p>Most work runs in 2-6 week blocks with clear weekly deliverables and decision checkpoints.</p>
+    <p class="pricing-note">
+      Typical project ranges land between $8,000 and $30,000, depending on workflow scope, stakeholder
+      complexity, and how much implementation detail is required.
+    </p>
     <div class="button-row">
       <a class="button primary" href="/contact">Request scope call</a>
     </div>
@@ -53,5 +57,9 @@ import PageIntro from '../components/PageIntro.astro';
   .card p + p {
     margin-top: 0.5rem;
     font-size: 0.92rem;
+  }
+
+  .pricing-note {
+    max-width: 56ch;
   }
 </style>
