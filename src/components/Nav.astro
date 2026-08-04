@@ -9,7 +9,7 @@ const primaryNav = [
   { href: '/about', label: 'About' }
 ];
 
-const isActive = (href) => {
+const isActive = (href: string) => {
   if (href === '/') {
     return pathname === '/';
   }

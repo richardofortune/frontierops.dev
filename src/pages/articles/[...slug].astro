@@ -21,9 +21,28 @@ const toTopicSlug = (value: string) =>
 
 const { entry } = Astro.props;
 const { Content } = await render(entry);
+
+const siteUrl = Astro.site ?? new URL('https://frontierops.dev');
+const articleUrl = new URL(`/articles/${entry.id.replace(/\.mdx?$/, '')}/`, siteUrl).href;
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: entry.data.title,
+  description: entry.data.description,
+  datePublished: entry.data.publishedAt.toISOString(),
+  author: { '@type': 'Organization', name: entry.data.author },
+  publisher: {
+    '@type': 'Organization',
+    name: 'FrontierOps',
+    logo: { '@type': 'ImageObject', url: new URL('/og-image.png', siteUrl).href }
+  },
+  mainEntityOfPage: { '@type': 'WebPage', '@id': articleUrl },
+  image: new URL('/og-image.png', siteUrl).href
+};
 ---
 
-<BaseLayout title={`${entry.data.title} | FrontierOps`} description={entry.data.description}>
+<BaseLayout title={`${entry.data.title} | FrontierOps`} description={entry.data.description} type="article">
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(articleSchema)} is:inline />
   <section class="container article-content">
     <span class="pill">Article</span>
     <div class="article-hero" aria-hidden="true"></div>

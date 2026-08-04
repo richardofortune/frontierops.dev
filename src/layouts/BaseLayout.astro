@@ -5,10 +5,29 @@ import '../styles/global.css';
 interface Props {
   title: string;
   description?: string;
+  image?: string;
+  type?: string;
 }
 
-const { title, description = 'FrontierOps: Operational design for reliable human-AI workflows.' } = Astro.props;
+const {
+  title,
+  description = 'FrontierOps: Operational design for reliable human-AI workflows.',
+  image = '/og-image.png',
+  type = 'website'
+} = Astro.props;
 const pathname = Astro.url.pathname;
+const siteUrl = Astro.site ?? new URL('https://frontierops.dev');
+const canonical = new URL(pathname, siteUrl).href;
+const ogImage = new URL(image, siteUrl).href;
+
+const organizationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'FrontierOps',
+  url: siteUrl.href,
+  description: 'Operational design for reliable human-AI workflows.',
+  logo: new URL('/og-image.png', siteUrl).href
+};
 ---
 
 <!doctype html>
@@ -17,13 +36,24 @@ const pathname = Astro.url.pathname;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:site_name" content="FrontierOps" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
     <title>{title}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <script type="application/ld+json" set:html={JSON.stringify(organizationSchema)} is:inline />
+    <slot name="head" />
   </head>
   <body>
     <Nav pathname={pathname} />

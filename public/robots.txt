@@ -1,0 +1,39 @@
+# FrontierOps — robots.txt
+# Policy: allow all crawlers, including AI assistants, so FrontierOps
+# is discoverable in AI-generated answers where buyers search for vendors.
+
+User-agent: *
+Allow: /
+
+# AI assistant / answer-engine crawlers — explicitly allowed
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+Sitemap: https://frontierops.dev/sitemap-index.xml
