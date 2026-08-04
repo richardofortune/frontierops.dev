@@ -5,5 +5,8 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://frontierops.dev',
   integrations: [mdx(), sitemap()],
-  output: 'static'
+  output: 'static',
+  redirects: {
+    '/articles/designing-the-seam-layer': '/articles/designing-the-handoff'
+  }
 });
