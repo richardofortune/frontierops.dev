@@ -2,3 +2,12 @@ node_modules
 .astro
 dist
 .DS_Store
+
+# local agent/editor tooling state (machine-specific, not shared)
+.vexp/
+.rtk/
+.vscode/
+.vibe-audit.json
+.claude/settings.json
+.claude/settings.local.json
+.claude/hooks/
